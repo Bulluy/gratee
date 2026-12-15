@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0e0c12;
+    color: #f4ece0;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbar for drawers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(229, 169, 60, 0.35);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 169, 60, 0.55);
+}
+
+/* Verdict stamp animation (compositor-only transform & opacity) */
+@keyframes verdictStamp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8) rotate(-18deg);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.91) rotate(-4deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.05) rotate(-6.5deg);
+  }
+  24% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.98) rotate(-5deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(-5.5deg);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(-5.5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.1) rotate(-3deg);
+  }
+}
+
+@keyframes stampShockwave {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.45);
+  }
+  15% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  55% {
+    opacity: 0.28;
+    transform: translate(-50%, -50%) scale(1.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.35);
+  }
+}
+
+@keyframes waxSealDrop {
+  0% {
+    opacity: 0;
+    transform: scale(2.2) rotate(22deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(0.9) rotate(-8deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06) rotate(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+.animate-verdict-stamp {
+  animation: verdictStamp 2.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-stamp-shockwave {
+  animation: stampShockwave 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-wax-seal {
+  animation: waxSealDrop 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes inkPulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.99);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-ink-pulse {
+  animation: inkPulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-verdict-stamp,
+  .animate-stamp-shockwave,
+  .animate-wax-seal,
+  .animate-fade-slide-up,
+  .animate-ink-pulse {
+    animation: none !important;
+  }
+
+  .animate-verdict-stamp {
+    transform: translate(-50%, -50%) !important;
+    opacity: 1 !important;
+  }
+
+  .animate-ink-pulse {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #e5a93c;
+  outline-offset: 2px;
+}
